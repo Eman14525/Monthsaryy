@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Monthsary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#fbf6f3; --ink:#20264a; --soft:#5b6080;
+  --rose:#e4506f; --blush:#f7d3da; --blue:#2f5bb7;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);line-height:1.6;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bar{position:fixed;top:0;left:0;height:4px;width:0;z-index:50;background:linear-gradient(90deg,var(--rose),var(--blue))}
+section{padding:clamp(64px,10vw,120px) 20px}
+.wrap{max-width:980px;margin:0 auto}
+h2{font-weight:400;font-style:italic;font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.1;text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--soft);margin-bottom:56px}
+
+/* ---------- Postcard hero ---------- */
+.hero{min-height:100vh;display:grid;place-items:center;
+  background:radial-gradient(circle at 15% 10%,var(--blush),transparent 45%),radial-gradient(circle at 92% 92%,#d5e0f7,transparent 45%),var(--page)}
+.card{
+  width:min(100%,880px);background:#fffdfb;padding:clamp(20px,5vw,44px);transform:rotate(-1deg);
+  display:grid;grid-template-columns:1.25fr 1fr;gap:34px;box-shadow:0 30px 60px rgba(32,38,74,.2);
+  border:14px solid transparent;
+  border-image:repeating-linear-gradient(135deg,var(--rose) 0 16px,#fff 16px 28px,var(--blue) 28px 44px,#fff 44px 56px) 14;
+}
+.card h1{font-weight:400;font-size:clamp(2.7rem,8vw,4.8rem);line-height:1;letter-spacing:-.01em}
+.card h1 em{display:block;font-size:.42em;color:var(--rose);margin-bottom:10px}
+.card .tag{font-family:var(--hand);font-size:1.9rem;line-height:1.15;color:var(--soft);margin:22px 0 28px}
+.cnt{font-family:var(--hand);font-size:1.7rem;color:var(--rose);margin:-14px 0 22px}
+.go{background:var(--ink);color:#fff;border:0;padding:13px 28px;border-radius:999px;font-size:1.05rem;transition:background .3s}
+.go:hover{background:var(--rose)}
+.side{display:grid;align-content:space-between;gap:30px}
+.stampbox{position:relative;justify-self:end;width:150px}
+.stamp{position:relative;background:#fff;padding:8px;--dot:var(--page);box-shadow:0 8px 16px rgba(32,38,74,.18)}
+.card .stamp{--dot:#fffdfb}
+.stamp::before{content:"";position:absolute;inset:-6px;background:radial-gradient(circle at 6px 6px,var(--dot) 3.5px,transparent 4px) 0 0/12px 12px}
+.stamp>div{position:relative;aspect-ratio:4/5;background:var(--blush);display:grid;place-items:center;overflow:hidden;text-align:center}
+.stamp>div span{font-size:3.4rem;color:var(--rose);line-height:1}
+.stamp>div small{position:absolute;bottom:8px;left:0;right:0;font-size:.62rem;letter-spacing:.22em;color:var(--ink)}
+.stamp img{width:100%;height:100%;object-fit:cover;display:block}
+.pm{position:absolute;left:-58px;top:44px;width:104px;height:104px;border-radius:50%;border:3px double rgba(32,38,74,.55);
+  display:grid;place-items:center;text-align:center;font-size:.7rem;line-height:1.25;letter-spacing:.06em;color:rgba(32,38,74,.65);transform:rotate(-14deg)}
+.pm::after{content:"";position:absolute;left:100%;top:22%;width:92px;height:48%;
+  background:repeating-linear-gradient(transparent 0 9px,rgba(32,38,74,.4) 9px 11px)}
+.addr{font-family:var(--hand);font-size:1.7rem;line-height:1.2}
+.addr p{border-bottom:2px solid #d5daef;padding:10px 0 4px}
+.addr span{font-family:var(--serif);font-size:.78rem;color:var(--soft);margin-right:8px}
+
+/* ---------- Timeline ---------- */
+.tl{position:relative;max-width:780px;margin:0 auto}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);
+  background:repeating-linear-gradient(var(--rose) 0 6px,transparent 6px 12px)}
+.ev{position:relative;width:50%;padding:0 40px 46px 0;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.ev:nth-child(even){margin-left:50%;padding:0 0 46px 40px;text-align:left}
+.ev.in{opacity:1;transform:none}
+.ev::after{content:"♥";position:absolute;right:-11px;top:4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--rose);color:#fff;font-size:11px}
+.ev:nth-child(even)::after{right:auto;left:-11px}
+.ev span{font-family:var(--hand);font-size:1.7rem;color:var(--rose);line-height:1.1}
+.ev h3{font-weight:600;font-size:1.35rem;line-height:1.25;margin:2px 0 4px}
+.ev p{color:var(--soft)}
+
+/* ---------- Letter ---------- */
+.letter{background:#eef1fb}
+.paper{position:relative;max-width:720px;margin:0 auto;background:#fffefb;padding:44px 40px 40px 92px;box-shadow:0 24px 56px rgba(32,38,74,.16);
+  background-image:repeating-linear-gradient(transparent 0 39px,#d3dbf0 39px 40px);background-position:0 4px;transform:rotate(.4deg)}
+.paper::before{content:"";position:absolute;left:66px;top:0;bottom:0;width:2px;background:#f0a3b3}
+.paper *{font-family:var(--hand);font-size:1.75rem;line-height:40px;font-weight:500;color:#2a2f5c}
+.paper .hi{font-size:2.6rem;color:var(--rose);font-weight:600}
+.paper p{margin-bottom:40px}
+.paper .by{font-size:2.5rem;color:var(--rose);font-weight:600;margin-bottom:0}
+.paper .ps{margin:40px 0 0;font-size:1.55rem}
+
+/* ---------- Stamps strip ---------- */
+.strip{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 28px 40px;margin:0 -20px}
+.pic{flex:0 0 auto;width:220px;scroll-snap-align:center;text-align:center}
+.pic:nth-child(odd){transform:rotate(-2deg)}.pic:nth-child(even){transform:rotate(1.6deg)}
+.pic b{display:block;margin-top:20px;font-family:var(--hand);font-size:1.6rem;font-weight:500;line-height:1.1}
+.pic .stamp{transition:transform .3s}.pic:hover .stamp{transform:scale(1.04)}
+.hint{text-align:center;color:var(--soft);font-size:.95rem}
+
+/* ---------- Finale ---------- */
+.fin{background:var(--ink);color:#fff;text-align:center;min-height:80vh;display:grid;place-items:center}
+.fin h2{margin-bottom:34px}
+.btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;min-height:60px}
+.yes,.no{font-size:1.2rem;padding:14px 36px;border-radius:999px;border:0}
+.yes{background:var(--rose);color:#fff;box-shadow:0 8px 24px rgba(228,80,111,.45)}
+.no{background:transparent;color:#cfd3ee;border:1px solid #7b82b3;transition:transform .25s ease}
+.answer{font-family:var(--hand);font-size:clamp(2.2rem,7vw,3.4rem);color:var(--blush);line-height:1.2}
+.answer[hidden],.btns[hidden]{display:none}
+
+.petal{position:fixed;top:-40px;z-index:60;pointer-events:none;background:linear-gradient(135deg,#f58ea4,#d23c5f);border-radius:150% 0 150% 0;
+  animation:fall linear forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(60px,55vh) rotate(180deg)}100%{transform:translate(-30px,112vh) rotate(380deg);opacity:.3}}
+
+@media (max-width:700px){
+  .card{grid-template-columns:1fr;transform:none}
+  .side{order:-1}
+  .addr{display:none}
+  .stampbox{justify-self:end;margin-right:6px}
+  .tl::before{left:11px}
+  .ev,.ev:nth-child(even){width:100%;margin:0;padding:0 0 38px 46px;text-align:left}
+  .ev::after,.ev:nth-child(even)::after{left:0;right:auto}
+  .paper{padding:36px 18px 32px 52px;transform:none}
+  .paper::before{left:34px}
+  .paper *{font-size:1.5rem}.paper .hi{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.ev{opacity:1;transform:none;transition:none}.petal{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<section class="hero">
+  <div class="card">
+    <div>
+      <h1><em id="kick"></em><span id="heroTo"></span></h1>
+      <p class="tag" id="tag"></p>
+      <p class="cnt" id="cnt" hidden></p>
+      <button class="go" id="go">Open the letter</button>
+    </div>
+    <div class="side">
+      <div class="stampbox">
+        <div class="stamp"><div id="heroStamp"><span>♥</span><small>FOREVER</small></div></div>
+        <div class="pm"><div id="pmText"></div></div>
+      </div>
+      <div class="addr"><p><span>To</span><b id="aTo"></b></p><p><span>From</span><b id="aFrom"></b></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 id="storyTitle"></h2>
+    <p class="sub" id="storySub"></p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="letter" id="letter">
+  <div class="wrap">
+    <h2 id="letterTitle"></h2>
+    <p class="sub" id="letterSub"></p>
+    <article class="paper" id="paper"></article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 id="picTitle"></h2>
+    <p class="sub" id="picSub"></p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photos, scroll sideways"></div>
+    <p class="hint">Swipe or scroll sideways</p>
+  </div>
+</section>
+
+<section class="fin" id="fin">
+  <div class="wrap">
+    <h2 id="question"></h2>
+    <div class="btns" id="btns"><button class="yes" id="yes"></button><button class="no" id="no"></button></div>
+    <p class="answer" id="answer" hidden></p>
+  </div>
+</section>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const SITE = {
+  to: "Love",                    // their name or nickname
+  from: "Your Name",             // your name
+  date: "DEC 5 2026",            // postmark date (empty = today)
+  since: "",                     // the day you got together, e.g. "2026-05-05" (shows how many months)
+  photo: "",                     // optional picture on the hero stamp, e.g. "us.jpg"
+  kicker: "Happy monthsary,",
+  tagline: "Another month with you, and I would choose every one of them again.",
+  story: {
+    title: "How we got here",
+    sub: "A few moments I keep close to my heart.",
+    events: [
+      { when: "The day we met",   title: "Hello, you",         text: "I didn't know it yet, but my life was about to get a lot brighter." },
+      { when: "Our first date",   title: "Nervous and happy",  text: "Time disappeared, and I never wanted the night to end." },
+      { when: "The first \"I love you\"", title: "Three little words", text: "Easy to say, impossible to say better than you make me feel." },
+      { when: "Our monthsary",   title: "Still choosing you",  text: "Another month down, and I'll keep choosing you every single day." }
+    ]
+  },
+  letter: {
+    title: "What I want to say",
+    sub: "Read it slowly.",
+    greeting: "Dear",
+    paragraphs: [
+      "I have started this letter a hundred times, and every time I get stuck on the same question: how do I fit you into words?",
+      "You are the first person I want to tell about my day and the last one I think about before I sleep. Even the simplest moments become my favorites when you are in them.",
+      "Thank you for your patience, your laughter, and the way you make me feel at home wherever we are. Happy monthsary, my love. Here is to every month still ahead of us."
+    ],
+    closing: "Forever yours,",
+    ps: "P.S. Scroll down. I saved the best part for last."
+  },
+  photos: {
+    title: "Postcards from us",
+    sub: "Every picture is a tiny stamp on our story.",
+    /* Put pictures in the same folder and write the file name in src. Leave "" for an empty frame. */
+    items: [
+      { src: "", caption: "Our first photo" },
+      { src: "", caption: "My favorite smile" },
+      { src: "", caption: "That great trip" },
+      { src: "", caption: "A simple day" },
+      { src: "", caption: "Us, always" }
+    ]
+  },
+  finale: {
+    question: "Will you be mine, today and always?",
+    yes: "Yes",
+    no: "Maybe",
+    answer: "I knew it. Happy monthsary, I love you. ♥"
+  }
+};
+/* ======================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+/* Hero */
+$("kick").textContent = SITE.kicker;
+$("heroTo").textContent = SITE.to;
+$("tag").textContent = SITE.tagline;
+$("aTo").textContent = SITE.to;
+$("aFrom").textContent = SITE.from;
+$("pmText").textContent = (SITE.date || new Date().toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })).toUpperCase() + "\nWITH LOVE";
+$("pmText").style.whiteSpace = "pre-line";
+if (SITE.photo) { const i = el("img"); i.src = SITE.photo; i.alt = ""; $("heroStamp").replaceChildren(i); }
+if (SITE.since) {
+  const a = new Date(SITE.since + "T00:00:00"), t = new Date();
+  let n = (t.getFullYear() - a.getFullYear()) * 12 + t.getMonth() - a.getMonth() - (t.getDate() < a.getDate() ? 1 : 0);
+  if (n > 0) { $("cnt").textContent = n + (n === 1 ? " month" : " months") + " of loving you ♥"; $("cnt").hidden = false; }
+}
+$("go").onclick = () => $("letter").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+
+/* Story */
+$("storyTitle").textContent = SITE.story.title; $("storySub").textContent = SITE.story.sub;
+SITE.story.events.forEach(v => {
+  const e = el("div", "ev");
+  e.append(el("span", "", v.when), el("h3", "", v.title), el("p", "", v.text));
+  $("tl").appendChild(e);
+});
+
+/* Letter */
+const L = SITE.letter;
+$("letterTitle").textContent = L.title; $("letterSub").textContent = L.sub;
+$("paper").append(el("p", "hi", L.greeting + " " + SITE.to + ","));
+L.paragraphs.forEach(t => $("paper").appendChild(el("p", "", t)));
+$("paper").append(el("p", "", L.closing), el("p", "by", SITE.from));
+if (L.ps) $("paper").appendChild(el("p", "ps", L.ps));
+
+/* Photos */
+const PH = SITE.photos;
+$("picTitle").textContent = PH.title; $("picSub").textContent = PH.sub;
+PH.items.forEach(p => {
+  const wrap = el("figure", "pic"), st = el("div", "stamp"), inner = el("div");
+  if (p.src) { const i = el("img"); i.src = p.src; i.alt = p.caption || ""; i.loading = "lazy"; inner.appendChild(i); }
+  else inner.appendChild(el("span", "", "♥"));
+  st.appendChild(inner); wrap.append(st, el("b", "", p.caption || ""));
+  $("strip").appendChild(wrap);
+});
+
+/* Finale */
+const F = SITE.finale;
+$("question").textContent = F.question; $("yes").textContent = F.yes; $("no").textContent = F.no;
+function petals(n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const p = el("span", "petal"), s = 10 + Math.random() * 16;
+    p.style.cssText = `left:${Math.random() * 100}vw;width:${s}px;height:${s * 1.2}px;animation-duration:${6 + Math.random() * 6}s;animation-delay:${Math.random() * 3}s`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 14000);
+  }
+}
+$("yes").onclick = () => { $("btns").hidden = true; $("answer").textContent = F.answer; $("answer").hidden = false; petals(60); };
+const dodge = () => {
+  if (reduce) { $("no").textContent = "Are you sure?"; return; }
+  $("no").style.transform = `translate(${(Math.random() - .5) * 220}px,${(Math.random() - .5) * 120}px)`;
+};
+$("no").addEventListener("pointerenter", dodge);
+$("no").addEventListener("click", dodge);
+
+/* Scroll progress + timeline reveal */
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100 + "%";
+}, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .25 });
+document.querySelectorAll(".ev").forEach(e => io.observe(e));
+</script>
+</body>
+</html>
